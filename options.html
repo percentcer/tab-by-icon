@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Favicon Tab Grouper – Options</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <style>
+      body { font: 14px/1.45 system-ui, -apple-system, Segoe UI, Roboto, Inter, sans-serif; padding: 20px; color:#111; }
+      h1 { font-size: 18px; margin: 0 0 12px; }
+      fieldset { border:1px solid #ddd; border-radius:10px; padding:14px; margin:14px 0; }
+      .row { display:flex; align-items:center; gap:10px; margin:10px 0; }
+      label { display:flex; align-items:center; gap:8px; }
+      select, input[type="checkbox"] { font: inherit; }
+      .hint { color:#666; font-size:12px; }
+      .save { margin-top: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Favicon Tab Grouper – Options</h1>
+
+    <fieldset>
+      <div class="row">
+        <label>
+          Scope:
+          <select id="scope">
+            <option value="currentWindow">Current window only</option>
+            <option value="allWindows">All windows</option>
+          </select>
+        </label>
+      </div>
+      <div class="row">
+        <label><input id="includePinned" type="checkbox" /> Include pinned tabs</label>
+      </div>
+      <div class="row">
+        <label><input id="closeOriginals" type="checkbox" /> Close originals after creating summary</label>
+      </div>
+      <div class="row">
+        <label>
+          Group “no favicon” tabs by:
+          <select id="groupNoFaviconBy">
+            <option value="origin">Origin (recommended)</option>
+            <option value="none">Keep separate (no grouping)</option>
+          </select>
+        </label>
+      </div>
+      <div class="hint">Favicons are matched by their exact URL. Some sites don’t expose a favicon; using the origin prevents over-merging.</div>
+      <div class="save">
+        <button id="save">Save</button>
+        <span id="status" class="hint"></span>
+      </div>
+    </fieldset>
+
+    <script type="module" src="options.js"></script>
+  </body>
+</html>
